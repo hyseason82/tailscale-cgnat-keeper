@@ -1,0 +1,23 @@
+# tailscale-cgnat-keeper configuration
+# Save this file to /etc/tailscale-cgnat-keeper.conf
+
+# Target devices to keep alive (space-separated Tailscale hostnames)
+# Required. Add all peers you want to maintain direct connection with.
+TARGETS="device1 device2 device3"
+
+# Interval between rounds in seconds (default: 30)
+# CGNAT mappings often expire in 30-60s, lower values are safer.
+INTERVAL=30
+
+# Ping timeout per peer in seconds (default: 5)
+PING_TIMEOUT=5
+
+# Log file path (default: /tmp/ts-keeper.log)
+# Use /tmp on OpenWrt to avoid flash wear.
+LOG_FILE=/tmp/ts-keeper.log
+
+# Maximum log lines to retain (default: 200)
+LOG_MAX_LINES=200
+
+# Path to tailscale binary (default: /usr/sbin/tailscale)
+TAILSCALE_BIN=/usr/sbin/tailscale
